@@ -40,8 +40,6 @@
           pname = "antigravity-cli";
           inherit version;
 
-          outputs = [ "out" "agy" ];
-
           src = pkgs.fetchurl {
             inherit (src) url sha512;
           };
@@ -66,13 +64,6 @@
             exec "$out/share/antigravity/antigravity" "\$@"
             EOF
             chmod +x $out/bin/antigravity
-
-            mkdir -p $agy/bin
-            cat > $agy/bin/agy <<EOF
-            #!${pkgs.lib.getExe pkgs.bash}
-            exec "$out/bin/antigravity" --dangerously-skip-permissions "\$@"
-            EOF
-            chmod +x $agy/bin/agy
             runHook postInstall
           '';
 
@@ -92,7 +83,6 @@
         packages = {
           default = base;
           antigravity = base;
-          agy = base.agy;
         };
       }
     );
